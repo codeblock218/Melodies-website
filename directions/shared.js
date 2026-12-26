@@ -26,6 +26,30 @@ window.MOC_DATA = {
     body: "Kevin was a very special person. Besides his incredible talent, he was kind and thoughtful and always treated everyone with dignity and respect. He was a real treasure. His memory will always be with me, and the many friends and colleagues whose lives he touched.",
     attribution: "Jay Fishman, Conductor, Minnesota Sinfonia"
   },
+  // Kelly's Substack. The home page invitation and writings.html read from here.
+  substack: {
+    url: "https://melodiesofcourage.substack.com/",
+    // Quoted from the Substack's About page.
+    goal: "I created this space to share my story, to offer comfort, courage, and companionship to anyone navigating the raw edges of trauma, grief, or an emotional tsunami.",
+    goalMore: "I write not from a place of having \u201Cmoved on,\u201D but from the honest, vulnerable ground of someone who has chosen to keep living \u2014 with meaning, with love, and with purpose.",
+    pinned: {
+      title: "When the Music Holds What Words Cannot",
+      subtitle: "The Courage to Compose Your Own Ending",
+      summary: "On the first anniversary of laying Kevin to rest, family, teachers and fellow musicians gathered for a concert of his compositions, ending with the premiere of a solo piano piece Kelly found only after he died.",
+      url: "https://melodiesofcourage.substack.com/p/when-the-music-holds-what-words-cannot"
+    },
+    interview: {
+      title: "Typing It Real: Kevin\u2019s Symphony",
+      subtitle: "A conversation with Chris B. Writes",
+      summary: "Kelly talks about who Kevin was beyond his diagnosis, how she keeps him close in daily life, and honoring his legacy.",
+      url: "https://chrisbwrites.substack.com/p/typing-it-real-kevins-symphony-holding"
+    },
+    more: [
+      { title: "On Both Sides of the Door", summary: "A poem written with Chris B. Writes, two parents speaking across grief.", url: "https://melodiesofcourage.substack.com/p/on-both-sides-of-the-door" },
+      { title: "The Season I Both Wait For and Dread", summary: "What November and the holidays hold now.", url: "https://melodiesofcourage.substack.com/p/the-season-i-both-wait-for-and-dread" },
+      { title: "He Was Never a Claim", summary: "When insurance paperwork keeps arriving after a child is gone.", url: "https://melodiesofcourage.substack.com/p/he-was-never-a-claim" }
+    ]
+  },
   // `preview` is a PNG of the first page, rendered from the PDF of the same
   // name. The image is what the site shows — it displays identically on every
   // browser, where an embedded PDF viewer does not. The PDF is offered as a
@@ -47,11 +71,11 @@ window.MOC_DATA = {
   // No email is published anywhere on the site — address harvesting is the one
   // thing a static page cannot defend against. Contact runs through these
   // accounts instead.
-  // TODO: replace with the real profile URLs. These are placeholders and
-  // currently land on each service's home page.
+  // TODO: replace the Instagram placeholder with the real profile URL. It
+  // currently lands on the service's home page.
   social: [
     { name: "Instagram", url: "https://www.instagram.com/" },
-    { name: "Substack", url: "https://substack.com/" }
+    { name: "Substack", url: "https://melodiesofcourage.substack.com/" }
   ],
   photoCaptions: [
     "At the piano",
