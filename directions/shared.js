@@ -26,6 +26,15 @@ window.MOC_DATA = {
     body: "Kevin was a very special person. Besides his incredible talent, he was kind and thoughtful and always treated everyone with dignity and respect. He was a real treasure. His memory will always be with me, and the many friends and colleagues whose lives he touched.",
     attribution: "Jay Fishman, Conductor, Minnesota Sinfonia"
   },
+  interview: {
+    show: "Typing It Real",
+    host: "Chris B. Writes",
+    date: "December 2026",
+    title: "Kevin\u2019s Symphony: Writing Melodies of Courage & Holding Onto Grace While Grieving",
+    guest: "Kelly Lu",
+    summary: "Kelly, Kevin\u2019s mother, joins Chris B. Writes to talk about who Kevin was beyond his diagnosis, how she keeps him close in daily life, and honoring his legacy. Together they read their poem, \u201COn Both Sides of the Door.\u201D",
+    url: "https://chrisbwrites.substack.com/p/typing-it-real-kevins-symphony-holding"
+  },
   // `preview` is a PNG of the first page, rendered from the PDF of the same
   // name. The image is what the site shows — it displays identically on every
   // browser, where an embedded PDF viewer does not. The PDF is offered as a

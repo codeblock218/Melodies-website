@@ -568,6 +568,49 @@ function StoryTeaser({ onOpenStory }) {
 
 }
 
+// ---------- Interview feature ----------
+function Interview() {
+  const it = D2.interview;
+  return (
+    <section id="interview" style={{
+      padding: sectionPad(100),
+      background: C.blueWash,
+      color: C.ink,
+      textAlign: "center"
+    }}>
+      <div style={{
+        maxWidth: 760, margin: "0 auto",
+        fontFamily: "'EB Garamond', Georgia, serif"
+      }}>
+        <div style={{
+          fontStyle: "italic", color: C.blueDeep, letterSpacing: "0.1em",
+          marginBottom: M ? 12 : 16, fontSize: M ? "18px" : "24px"
+        }}>♪ In Conversation</div>
+        <h2 style={{
+          fontWeight: 400, fontSize: M ? 32 : 48, lineHeight: M ? 1.08 : 1.05,
+          letterSpacing: "-0.02em", margin: "0 0 18px"
+        }}>{it.guest} on <em style={{ color: C.blueDeep }}>{it.show}.</em></h2>
+        <div style={{ fontStyle: "italic", fontSize: M ? 19 : 22, lineHeight: 1.4, marginBottom: 18 }}>
+          {it.title}
+        </div>
+        <p style={{
+          fontSize: M ? 17 : 19, lineHeight: 1.6, color: C.inkSoft,
+          margin: M ? "0 0 26px" : "0 0 32px"
+        }}>{it.summary}</p>
+        <a href={it.url} target="_blank" rel="noopener" style={{
+          display: M ? "block" : "inline-block",
+          background: C.blueDeep, color: C.cream,
+          padding: M ? "15px 26px" : "16px 32px", textDecoration: "none",
+          fontStyle: "italic", fontSize: 17
+        }}>Watch the interview on Substack →</a>
+        <div style={{ marginTop: 16, fontStyle: "italic", fontSize: 14, color: C.inkSoft }}>
+          Hosted by {it.host} · {it.date}
+        </div>
+      </div>
+    </section>);
+
+}
+
 // ---------- Story modal ----------
 function StoryModal({ open, onClose }) {
   useScrollLock(open);
@@ -1117,6 +1160,7 @@ window.MOCSite = function MOCSite({ paletteId = "dawn", paperId = "cream" }) {
       <Hero onOpenStory={open} />
       <MusicLibrary />
       <StoryTeaser onOpenStory={open} />
+      <Interview />
       <Sheet />
       <Donate />
       <Footer />
