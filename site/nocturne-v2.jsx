@@ -154,6 +154,7 @@ function Nav({ onOpenStory, home = true }) {
   { label: "His Story", href: storyHref, onClick: handleStory },
   { label: "Music", href: link("music") },
   { label: "Gallery", href: "gallery.html" },
+  { label: "Writings", href: "writings.html" },
   { label: "Sheet Music", href: link("sheet") }];
 
 
@@ -568,46 +569,111 @@ function StoryTeaser({ onOpenStory }) {
 
 }
 
-// ---------- Interview feature ----------
-function Interview() {
-  const it = D2.interview;
+// ---------- Kelly's writing ----------
+const serif = "'EB Garamond', Georgia, serif";
+
+const solidButton = () => ({
+  display: M ? "block" : "inline-block",
+  background: C.blueDeep, color: C.cream,
+  border: `1px solid ${C.blueDeep}`,
+  padding: M ? "15px 26px" : "16px 32px", textDecoration: "none",
+  fontFamily: serif, fontStyle: "italic", fontSize: 17
+});
+
+const eyebrow = () => ({
+  fontStyle: "italic", color: C.blueDeep, letterSpacing: "0.1em",
+  marginBottom: M ? 12 : 16, fontSize: M ? "18px" : "24px"
+});
+
+// Home page invitation to the Substack.
+function SubstackInvite() {
   return (
-    <section id="interview" style={{
-      padding: sectionPad(100),
-      background: C.blueWash,
-      color: C.ink,
-      textAlign: "center"
+    <section id="substack" style={{
+      padding: sectionPad(100), background: C.blueWash,
+      color: C.ink, textAlign: "center"
     }}>
-      <div style={{
-        maxWidth: 760, margin: "0 auto",
-        fontFamily: "'EB Garamond', Georgia, serif"
-      }}>
-        <div style={{
-          fontStyle: "italic", color: C.blueDeep, letterSpacing: "0.1em",
-          marginBottom: M ? 12 : 16, fontSize: M ? "18px" : "24px"
-        }}>♪ In Conversation</div>
+      <div style={{ maxWidth: 720, margin: "0 auto", fontFamily: serif }}>
+        <div style={eyebrow()}>♪ Kelly's Substack</div>
         <h2 style={{
           fontWeight: 400, fontSize: M ? 32 : 48, lineHeight: M ? 1.08 : 1.05,
-          letterSpacing: "-0.02em", margin: "0 0 18px"
-        }}>{it.guest} on <em style={{ color: C.blueDeep }}>{it.show}.</em></h2>
-        <div style={{ fontStyle: "italic", fontSize: M ? 19 : 22, lineHeight: 1.4, marginBottom: 18 }}>
-          {it.title}
-        </div>
+          letterSpacing: "-0.02em", margin: "0 0 20px"
+        }}>Go deeper into <em style={{ color: C.blueDeep }}>Kevin's story.</em></h2>
         <p style={{
-          fontSize: M ? 17 : 19, lineHeight: 1.6, color: C.inkSoft,
-          margin: M ? "0 0 26px" : "0 0 32px"
-        }}>{it.summary}</p>
-        <a href={it.url} target="_blank" rel="noopener" style={{
-          display: M ? "block" : "inline-block",
-          background: C.blueDeep, color: C.cream,
-          padding: M ? "15px 26px" : "16px 32px", textDecoration: "none",
-          fontStyle: "italic", fontSize: 17
-        }}>Watch the interview on Substack →</a>
-        <div style={{ marginTop: 16, fontStyle: "italic", fontSize: 14, color: C.inkSoft }}>
-          Hosted by {it.host} · {it.date}
+          fontSize: M ? 18 : 21, lineHeight: 1.6, color: C.inkSoft,
+          margin: M ? "0 0 28px" : "0 0 36px"
+        }}>
+          Kevin's mother, Kelly, writes about the son behind the music and her
+          own journey through grief. Read along, from heartbreak to healing,
+          from grief to grace.
+        </p>
+        <div style={{
+          display: "flex", flexDirection: M ? "column" : "row",
+          justifyContent: "center", gap: M ? 12 : 16
+        }}>
+          <a href={D2.substack.url} target="_blank" rel="noopener" style={solidButton()}>Read Melodies of Courage on Substack →</a>
+          <a href="writings.html" style={{ ...solidButton(), background: "transparent", color: C.blueDeep }}>Explore her key writings</a>
         </div>
       </div>
     </section>);
+
+}
+
+function WritingCard({ label, item, action }) {
+  return (
+    <article style={{
+      border: `1px solid ${C.blueLight}`, background: "rgba(255,255,255,0.7)",
+      padding: M ? "24px 22px" : "36px 40px", marginBottom: M ? 20 : 28
+    }}>
+      <div style={{ fontStyle: "italic", color: C.blueDeep, letterSpacing: "0.1em", fontSize: 15, marginBottom: 10 }}>♪ {label}</div>
+      <h2 style={{ fontWeight: 400, fontStyle: "italic", fontSize: M ? 28 : 36, lineHeight: 1.15, margin: "0 0 6px" }}>{item.title}</h2>
+      <div style={{ fontSize: M ? 16 : 18, color: C.inkSoft, marginBottom: 16 }}>{item.subtitle}</div>
+      <p style={{ fontSize: M ? 17 : 19, lineHeight: 1.6, margin: "0 0 24px" }}>{item.summary}</p>
+      <a href={item.url} target="_blank" rel="noopener" style={solidButton()}>{action}</a>
+    </article>);
+
+}
+
+// Body of writings.html.
+function Writings() {
+  const w = D2.substack;
+  return (
+    <main style={{
+      padding: sectionPad(60), color: C.ink, fontFamily: serif
+    }}>
+      <div style={{ maxWidth: 820, margin: "0 auto" }}>
+        <header style={{ textAlign: "center", marginBottom: M ? 36 : 56 }}>
+          <div style={eyebrow()}>♪ Kelly's Writing</div>
+          <h1 style={{
+            fontWeight: 400, fontSize: M ? 38 : 60, lineHeight: 1.05,
+            letterSpacing: "-0.02em", margin: "0 0 28px"
+          }}>From heartbreak <em style={{ color: C.blueDeep }}>to healing.</em></h1>
+          <p style={{ fontSize: M ? 18 : 21, lineHeight: 1.6, color: C.inkSoft, margin: "0 0 20px" }}>
+            Kelly, Kevin's mother, writes <em>Melodies of Courage</em> on Substack.
+            In her words:
+          </p>
+          <blockquote style={{ fontStyle: "italic", fontSize: M ? 19 : 23, lineHeight: 1.6, margin: 0 }}>
+            <p style={{ margin: "0 0 16px" }}>“{w.goal}”</p>
+            <p style={{ margin: 0 }}>“{w.goalMore}”</p>
+          </blockquote>
+        </header>
+
+        <WritingCard label="Start here" item={w.pinned} action="Read the article →" />
+        <WritingCard label="Interview" item={w.interview} action="Watch the interview →" />
+
+        <h2 style={{ fontWeight: 400, fontSize: M ? 28 : 36, margin: M ? "44px 0 8px" : "64px 0 12px" }}>More to read</h2>
+        <ul style={{ listStyle: "none", padding: 0, margin: "0 0 40px", borderTop: `1px solid ${C.blueLight}` }}>
+          {w.more.map((m) =>
+          <li key={m.url} style={{ borderBottom: `1px solid ${C.blueLight}`, padding: "20px 0" }}>
+              <a href={m.url} target="_blank" rel="noopener" style={{ color: C.blueDeep, fontStyle: "italic", fontSize: M ? 22 : 25 }}>{m.title}</a>
+              <div style={{ fontSize: M ? 16 : 18, color: C.inkSoft, marginTop: 6 }}>{m.summary}</div>
+            </li>
+          )}
+        </ul>
+        <div style={{ textAlign: "center" }}>
+          <a href={w.url} target="_blank" rel="noopener" style={solidButton()}>Read all of Kelly's writing on Substack →</a>
+        </div>
+      </div>
+    </main>);
 
 }
 
@@ -1160,7 +1226,7 @@ window.MOCSite = function MOCSite({ paletteId = "dawn", paperId = "cream" }) {
       <Hero onOpenStory={open} />
       <MusicLibrary />
       <StoryTeaser onOpenStory={open} />
-      <Interview />
+      <SubstackInvite />
       <Sheet />
       <Donate />
       <Footer />
@@ -1183,6 +1249,20 @@ window.MOCGallery = function MOCGallery({ paletteId = "dawn", paperId = "mist" }
       {/* clears the absolutely-positioned nav, which shrinks with the logo */}
       <div style={{ height: M ? 96 : 178 }} />
       <Gallery />
+      <Footer />
+    </div>);
+};
+
+window.MOCWritings = function MOCWritings({ paletteId = "dawn", paperId = "mist" }) {
+  applyViewport(useViewportWidth());
+  const basePalette = PALETTES[paletteId] || PALETTES.dawn;
+  const paper = PAPERS[paperId] && PAPERS[paperId].cream || basePalette.cream;
+  C = { ...basePalette, cream: paper };
+  return (
+    <div style={{ background: paper, position: "relative", minHeight: "100vh" }}>
+      <Nav home={false} />
+      <div style={{ height: M ? 96 : 178 }} />
+      <Writings />
       <Footer />
     </div>);
 };
