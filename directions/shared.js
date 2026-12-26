@@ -56,11 +56,11 @@ window.MOC_DATA = {
   // No email is published anywhere on the site — address harvesting is the one
   // thing a static page cannot defend against. Contact runs through these
   // accounts instead.
-  // TODO: replace with the real profile URLs. These are placeholders and
-  // currently land on each service's home page.
+  // TODO: replace the Instagram placeholder with the real profile URL. It
+  // currently lands on the service's home page.
   social: [
     { name: "Instagram", url: "https://www.instagram.com/" },
-    { name: "Substack", url: "https://substack.com/" }
+    { name: "Substack", url: "https://melodiesofcourage.substack.com/" }
   ],
   photoCaptions: [
     "At the piano",
